@@ -2,7 +2,9 @@
 // Pass a topic id (e.g. "conference", "panel") to skip the "how can I help" question.
 export const OPEN_CHATBOT_EVENT = "open-chatbot"
 
-export type ChatTopicId = "conference" | "lecture" | "panel" | "podcast" | "radio" | "content" | "other"
+export type ChatTopicId =
+  | "conference" | "lecture" | "panel" | "podcast" | "radio" | "content" | "other"
+  | "lecture-tabu" | "lecture-twist"
 
 export function openChatBot(e?: { preventDefault: () => void }, topic?: ChatTopicId) {
   e?.preventDefault()
