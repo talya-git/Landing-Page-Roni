@@ -123,6 +123,7 @@ const featuredVideosHe: { src: string; title: string }[] = [
 // סרטוני יוטיוב אופקיים (16:9), לפי שפה
 const wideVideosByLang: Record<"he" | "en", { youtubeId: string; title: string }[]> = {
   he: [
+    { youtubeId: "kxlZwjcDTZ4", title: "סרטון 5" },
     { youtubeId: "qUs5OmCp6v0", title: "סרטון 1" },
     { youtubeId: "3T-s35uC2-8", title: "סרטון 2" },
     { youtubeId: "9YGwqwJiaN4", title: "סרטון 3" },
