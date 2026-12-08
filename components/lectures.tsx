@@ -42,7 +42,7 @@ const data: Record<"he" | "en", { tag: string; title: string; lectures: [Lecture
           "בעידן שבו הבינה המלאכותית משנה את כללי המשחק, השאלה אינה רק אילו נכסים יש לנו, אלא כיצד אנחנו יודעים למנף אותם וליצור באמצעותם ערך חדש.",
           "הרצאה המחברת בין שלושה עולמות: אנשים, נכסים ובינה מלאכותית, ומציעה נקודת מבט חדשנית על יצירת ערך אישי, מקצועי ועסקי.",
         ],
-        listTitle: "במהלך ההרצאה נעסוק ב:",
+        listTitle: "במהלך ההרצאה:",
         points: [
           "זיהוי והשבחת הנכסים האישיים והמקצועיים שלנו.",
           "הפיכת מערכות יחסים, ידע ומוניטין ליתרון עסקי.",
@@ -66,7 +66,7 @@ const data: Record<"he" | "en", { tag: string; title: string; lectures: [Lecture
           "״הטוויסט בעלילה שלי״ היא הרצאה חווייתית המשלבת חשיבה עסקית, תהליכי שינוי, יצירתיות ואמנות, בפורמט בימתי ששובר את כללי ההרצאה המקובלים.",
           "הרצאה המאתגרת את ההגדרות שהתרגלנו לחיות לפיהן ואת הגבולות שאנחנו מציבים לעצמנו, ומציעה דרך אחרת לחשוב על הצלחה, התפתחות ומימוש הפוטנציאל שלנו.",
         ],
-        listTitle: "במהלך ההרצאה נבחן כיצד אפשר:",
+        listTitle: "במהלך ההרצאה:",
         points: [
           "להשתחרר מתבניות חשיבה שמגבילות אותנו.",
           "להפוך את ריבוי הכישורים והזהויות שלנו ליתרון.",
@@ -100,7 +100,7 @@ const data: Record<"he" | "en", { tag: string; title: string; lectures: [Lecture
           "At a time when artificial intelligence is changing the rules of the game, the question isn't only which assets we have, but how we leverage them to create new value.",
           "A talk that brings three worlds together: people, assets and artificial intelligence, and offers a fresh perspective on creating personal, professional and business value.",
         ],
-        listTitle: "In this talk we'll cover:",
+        listTitle: "In this talk:",
         points: [
           "Identifying and growing our personal and professional assets.",
           "Turning relationships, knowledge and reputation into a business advantage.",
@@ -124,7 +124,7 @@ const data: Record<"he" | "en", { tag: string; title: string; lectures: [Lecture
           "\"My Plot Twist\" is an experiential talk that combines business thinking, change processes, creativity and art, in a stage format that breaks the usual rules of a talk.",
           "It challenges the definitions we've grown used to living by and the limits we set for ourselves, and offers a different way to think about success, growth and realizing our potential.",
         ],
-        listTitle: "In this talk we'll explore how to:",
+        listTitle: "In this talk:",
         points: [
           "Break free of thinking patterns that hold us back.",
           "Turn our many skills and identities into an advantage.",
@@ -163,8 +163,8 @@ export function Lectures() {
         </Reveal>
 
         <div className="mt-10 space-y-10 md:mt-14 md:space-y-14">
-          <BusinessLecture l={tabu} image={IMAGES.tabu} />
-          <ExperientialLecture l={twist} image={IMAGES.twist} />
+          <LectureCard l={tabu} image={IMAGES.tabu} />
+          <LectureCard l={twist} image={IMAGES.twist} reverse />
         </div>
       </div>
     </section>
@@ -184,20 +184,22 @@ function BookButton({ l }: { l: Lecture }) {
   )
 }
 
-/* Business talk: dark green, structured, clean lines */
-function BusinessLecture({ l, image }: { l: Lecture; image: string }) {
+/* One shared design for both talks; only the label and the image side differ */
+function LectureCard({ l, image, reverse }: { l: Lecture; image: string; reverse?: boolean }) {
+  const closingLead = l.closing.slice(0, -1)
+  const closingMain = l.closing[l.closing.length - 1]
   return (
     <article
       id={l.id}
-      className="scroll-mt-24 overflow-hidden rounded-3xl md:grid md:grid-cols-[2fr_3fr]"
+      className={`scroll-mt-24 overflow-hidden rounded-3xl md:grid ${reverse ? "md:grid-cols-[3fr_2fr]" : "md:grid-cols-[2fr_3fr]"}`}
       style={{ backgroundColor: "#1B4D3E", color: "#F5F0E8", boxShadow: "0 20px 60px rgba(27,77,62,0.25)" }}
     >
-      <div className="relative h-80 md:h-full md:min-h-[520px]">
+      <div className={`relative h-80 md:h-full md:min-h-[520px] ${reverse ? "md:order-2" : ""}`}>
         <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover object-top" />
         <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(27,77,62,0.85), transparent 55%)" }} aria-hidden="true" />
       </div>
 
-      <div className="p-6 md:p-10 lg:p-12">
+      <div className={`p-6 md:p-10 lg:p-12 ${reverse ? "md:order-1" : ""}`}>
         <span className="inline-block rounded-full px-3 py-1 text-xs font-semibold tracking-[0.15em]" style={{ border: "1px solid rgba(245,240,232,0.4)", color: "#F5F0E8" }}>
           {l.kind}
         </span>
@@ -209,62 +211,10 @@ function BusinessLecture({ l, image }: { l: Lecture; image: string }) {
         </div>
 
         <p className="mt-6 text-base font-bold">{l.listTitle}</p>
-        <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-          {l.points.map((p) => (
-            <li key={p} className="flex items-start gap-2 text-base leading-snug" style={{ color: "rgba(245,240,232,0.9)" }}>
-              <span className="mt-2 h-2 w-2 shrink-0 rounded-sm" style={{ backgroundColor: "#F59E6B" }} aria-hidden="true" />
-              {p}
-            </li>
-          ))}
-        </ul>
-
-        <p className="mt-6 border-s-4 ps-4 font-heading text-lg font-bold md:text-xl" style={{ borderColor: "#C2461A" }}>
-          {l.closing[0]}
-        </p>
-
-        <p className="mt-5 flex items-start gap-2 text-sm md:text-base" style={{ color: "rgba(245,240,232,0.85)" }}>
-          <Users className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" />
-          <span><strong style={{ color: "#F5F0E8" }}>{l.audienceLabel}:</strong> {l.audience}</span>
-        </p>
-
-        <div className="mt-7">
-          <BookButton l={l} />
-        </div>
-      </div>
-    </article>
-  )
-}
-
-/* Experiential talk: warm white, bold orange, more expressive layout */
-function ExperientialLecture({ l, image }: { l: Lecture; image: string }) {
-  return (
-    <article
-      id={l.id}
-      className="relative scroll-mt-24 overflow-hidden rounded-3xl md:grid md:grid-cols-[3fr_2fr]"
-      style={{ backgroundColor: "#FFFFFF", border: "1px solid #E8E2D6", boxShadow: "0 20px 60px rgba(194,70,26,0.12)" }}
-    >
-      <div className="relative h-80 md:order-2 md:h-full md:min-h-[520px]">
-        <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover object-top" />
-        <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, rgba(194,70,26,0.3), transparent 60%)" }} aria-hidden="true" />
-      </div>
-
-      <div className="relative p-6 md:order-1 md:p-10 lg:p-12">
-        <span className="inline-block rounded-full px-3 py-1 text-xs font-semibold tracking-[0.15em] text-white" style={{ backgroundColor: "#C2461A" }}>
-          {l.kind}
-        </span>
-        <h3 className="mt-4 font-heading text-3xl font-black tracking-[-0.02em] md:text-5xl" style={{ color: "#BF4417" }}>{l.title}</h3>
-        <p className="mt-2 text-lg font-semibold md:text-xl" style={{ color: "#1B4D3E" }}>{l.tagline}</p>
-
-        <p className="mt-5 font-heading text-xl font-bold leading-snug md:text-2xl" style={{ color: "#2A2620" }}>{l.intro[0]}</p>
-        <div className="mt-4 space-y-3 text-base leading-relaxed" style={{ color: "#4A443A" }}>
-          {l.intro.slice(1).map((p) => <p key={p}>{p}</p>)}
-        </div>
-
-        <p className="mt-6 text-base font-bold" style={{ color: "#1B4D3E" }}>{l.listTitle}</p>
         <ol className="mt-3 space-y-2">
           {l.points.map((p, i) => (
-            <li key={p} className="flex items-start gap-3 text-base leading-snug" style={{ color: "#2A2620" }}>
-              <span className="font-heading text-base font-black leading-6" style={{ color: "#BF4417" }} aria-hidden="true">
+            <li key={p} className="flex items-start gap-3 text-base leading-snug" style={{ color: "rgba(245,240,232,0.9)" }}>
+              <span className="font-heading text-base font-black leading-6" style={{ color: "#F59E6B" }} aria-hidden="true">
                 {String(i + 1).padStart(2, "0")}
               </span>
               {p}
@@ -272,14 +222,16 @@ function ExperientialLecture({ l, image }: { l: Lecture; image: string }) {
           ))}
         </ol>
 
-        <div className="mt-7 rounded-2xl p-5 md:p-6" style={{ backgroundColor: "#1B4D3E" }}>
-          <p className="text-base leading-relaxed" style={{ color: "rgba(245,240,232,0.85)" }}>{l.closing[0]}</p>
-          <p className="mt-2 font-heading text-lg font-bold md:text-xl" style={{ color: "#F59E6B" }}>{l.closing[1]}</p>
+        <div className="mt-7 border-s-4 ps-4" style={{ borderColor: "#C2461A" }}>
+          {closingLead.map((p) => (
+            <p key={p} className="mb-2 text-base leading-relaxed" style={{ color: "rgba(245,240,232,0.85)" }}>{p}</p>
+          ))}
+          <p className="font-heading text-lg font-bold md:text-xl">{closingMain}</p>
         </div>
 
-        <p className="mt-5 flex items-start gap-2 text-sm md:text-base" style={{ color: "#4A443A" }}>
+        <p className="mt-5 flex items-start gap-2 text-sm md:text-base" style={{ color: "rgba(245,240,232,0.85)" }}>
           <Users className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" />
-          <span><strong style={{ color: "#1B4D3E" }}>{l.audienceLabel}:</strong> {l.audience}</span>
+          <span><strong style={{ color: "#F5F0E8" }}>{l.audienceLabel}:</strong> {l.audience}</span>
         </p>
 
         <div className="mt-7">
