@@ -9,7 +9,7 @@ import { LEADS_ENDPOINT, rememberSource, sendLead } from "@/lib/leads"
 const WA_NUMBER = "972507770071"
 
 type Lang = "he" | "en"
-type Topic = { id: string; label: string; reply: string }
+type Topic = { id: string; label: string; reply: string; hidden?: boolean }
 type Msg = { from: "bot" | "user"; text: string }
 type Step = "topic" | "date" | "details" | "name" | "phone" | "done"
 
@@ -55,6 +55,9 @@ const copy: Record<Lang, {
       { id: "podcast", label: "פודקאסט או ראיון", reply: "רוני מראיינת לפודקאסטים, לסדרות תוכן ולראיונות אישיים, לחברות, לארגונים ולאנשים פרטיים." },
       { id: "radio", label: "התארחות בתוכנית הרדיו", reply: "תוכנית הרדיו השבועית של רוני מארחת אנשי עסקים, יזמים, אנשי ציבור ויוצרים. נשמח לשמוע עליך." },
       { id: "content", label: "הפקת תוכן או שיתוף פעולה", reply: "רוני מפתחת ומובילה פורמטים של ראיונות וסדרות תוכן לחברות ולמותגים, ופתוחה לשיתופי פעולה." },
+      // Opened only from the lecture buttons, not shown as chips
+      { id: "lecture-tabu", hidden: true, label: "הזמנת ההרצאה ״לא הכל בטאבו״", reply: "״לא הכל בטאבו״ מחברת בין אנשים, נכסים ובינה מלאכותית, ומתאימה למנהלים, ליזמים, לבעלי עסקים, לארגונים ולפורומים עסקיים." },
+      { id: "lecture-twist", hidden: true, label: "הזמנת ההרצאה ״הטוויסט בעלילה שלי״", reply: "״הטוויסט בעלילה שלי״ היא הרצאה חווייתית בפורמט בימתי ייחודי, ומתאימה לחברות, לארגונים, לצוותי הנהלה, לכנסים ולקהילות." },
       { id: "other", label: "משהו אחר", reply: "בשמחה. ספרו לי במה מדובר ורוני תחזור אליכם." },
     ],
     askDate: "יש כבר תאריך או תקופה בערך?",
@@ -91,6 +94,8 @@ const copy: Record<Lang, {
       { id: "podcast", label: "Podcast or interview", reply: "Roni hosts podcasts, interview series and personal interviews for companies, organizations and individuals." },
       { id: "radio", label: "Guest on the radio show", reply: "Roni's weekly radio show features business leaders, entrepreneurs, public figures and creators. We'd love to hear about you." },
       { id: "content", label: "Content production or collaboration", reply: "Roni develops and hosts interview formats and series for companies and brands, and is open to collaborations." },
+      { id: "lecture-tabu", hidden: true, label: "Booking the talk \"Not Everything Is in the Land Registry\"", reply: "This talk brings together people, assets and artificial intelligence, and suits managers, entrepreneurs, business owners, organizations and business forums." },
+      { id: "lecture-twist", hidden: true, label: "Booking the talk \"My Plot Twist\"", reply: "\"My Plot Twist\" is an experiential talk with a unique stage format, suited to companies, organizations, executive teams, conferences and communities." },
       { id: "other", label: "Something else", reply: "Sure. Tell me what you have in mind and Roni will get back to you." },
     ],
     askDate: "Do you have a date or rough time frame?",
@@ -353,7 +358,7 @@ export function ChatBot() {
 
             {!typing && step === "topic" && (
               <div className="flex flex-wrap gap-2 pt-1">
-                {c.topics.map((t) => (
+                {c.topics.filter((t) => !t.hidden).map((t) => (
                   <button
                     key={t.id}
                     onClick={() => pickTopic(t)}
