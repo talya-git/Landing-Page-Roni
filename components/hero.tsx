@@ -7,8 +7,8 @@ const t = {
   he: {
     name: "רוני לוגסי כהן",
     subtitle: "אשת תקשורת | מנחת כנסים | מרצה ומראיינת",
-    h1a: "יש במות שמעבירות מסר.",
-    h1b: "ויש במות שמשאירות חותם.",
+    h1a: "לחבר בין עולמות",
+    h1b: "וליצור נקודות מפנה",
     p1: "הנחיית כנסים, פאנלים, הרצאות, ראיונות ואירועי תוכן המחברים בין אנשים, רעיונות והשפעה.",
     p2: "יותר מ־25 שנות ניסיון על הבמה, בעולמות הניהול והתקשורת, בשילוב הבנה עסקית, רגישות אנושית ויכולת להפוך תוכן לחוויה משמעותית.",
     cta: "בואו נדבר על האירוע הבא שלכם",
@@ -18,8 +18,8 @@ const t = {
   en: {
     name: "Roni Lugasi Cohen",
     subtitle: "Media Personality | Conference Moderator | Speaker & Interviewer",
-    h1a: "Some stages deliver a message.",
-    h1b: "Others leave a mark.",
+    h1a: "Connecting worlds",
+    h1b: "and creating turning points",
     p1: "Hosting conferences, panels, talks, interviews and content events that bring people, ideas and impact together.",
     p2: "More than 25 years on stage and in management and media, combining business insight, a feel for people and the ability to turn content into an experience.",
     cta: "Let's talk about your next event",
