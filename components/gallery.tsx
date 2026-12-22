@@ -117,6 +117,7 @@ const videosHe: { youtubeId: string; title: string }[] = [
 
 // סרטונים אופקיים מקומיים (16:9), מוצגים ברוחב מלא מעל הגריד
 const featuredVideosHe: { src: string; title: string }[] = [
+  { src: "/media/roni-corner-ep83.mp4", title: "תבנו על זה פרק 83: אולי אתם עדיין מתמחרים לפי השוק של לפני שנתיים" },
   { src: "/media/roni-corner-ep75.mp4", title: "פינת ההשבחה פרק 75: הנחה טובה לא הופכת עסקה לטובה" },
 ]
 
