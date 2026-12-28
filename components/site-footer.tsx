@@ -1,5 +1,6 @@
 "use client"
 
+import { PhotoCredit } from "@/components/photo-credit"
 import { useLang } from "@/lib/lang-context"
 
 export function SiteFooter() {
@@ -20,6 +21,7 @@ export function SiteFooter() {
         <p className="text-xs" style={{ color: "rgba(245,240,232,0.8)" }}>
           © {new Date().getFullYear()} {lang === "he" ? "רוני לוגסי כהן. כל הזכויות שמורות." : "Roni Lugasi Cohen. All rights reserved."}
         </p>
+        <PhotoCredit />
       </div>
     </footer>
   )

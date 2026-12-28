@@ -207,3 +207,11 @@
   70% { box-shadow: 0 0 0 14px oklch(0.68 0.13 10 / 0); }
   100% { box-shadow: 0 0 0 0 oklch(0.68 0.13 10 / 0); }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

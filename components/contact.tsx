@@ -3,6 +3,7 @@
 import { Reveal } from "@/components/reveal"
 import { Phone, Mail, MessageCircle } from "lucide-react"
 import { openChatBot } from "@/lib/chat-bot-events"
+import { PhotoCreditOverlay } from "@/components/photo-credit"
 import { useLang } from "@/lib/lang-context"
 
 function WhatsAppIcon({ className }: { className?: string }) {
@@ -41,10 +42,13 @@ export function Contact() {
   const d = data[lang]
 
   return (
-    <section id="contact" className="relative overflow-hidden" style={{ backgroundColor: "#1B4D3E" }}>
-      <div className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full opacity-10" style={{ background: "radial-gradient(circle, #D4521A, transparent)" }} />
+    <section id="contact" className="relative overflow-hidden lg:grid lg:grid-cols-[1.25fr_0.75fr]" style={{ backgroundColor: "#1B4D3E" }}>
+      <div className="relative aspect-[4/5] lg:order-2 lg:aspect-auto lg:border-s-4 lg:border-[#C2461A]">
+        <img src="/media/studio/white-shirt-1.jpg" alt={lang === "he" ? "רוני לוגסי כהן" : "Roni Lugasi Cohen"} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top" />
+        <PhotoCreditOverlay />
+      </div>
 
-      <div className="relative mx-auto max-w-4xl px-5 py-14 md:py-24 lg:py-36 md:px-16">
+      <div className="relative mx-auto w-full max-w-4xl px-5 py-14 md:px-16 md:py-24 lg:order-1 lg:py-32">
         <div className="flex flex-col gap-8 md:gap-12">
           <Reveal className="text-center">
             <div className="flex items-center justify-center gap-4 mb-4">
@@ -52,7 +56,7 @@ export function Contact() {
               <span className="text-xs font-semibold uppercase tracking-[0.4em]" style={{ color: "#F59E6B" }}>{d.tag}</span>
               <div className="h-px w-12" style={{ backgroundColor: "#C2461A" }} />
             </div>
-            <h2 className="font-heading font-bold leading-[1.05] tracking-[-0.03em] text-3xl md:text-5xl lg:text-6xl" style={{ color: "#F5F0E8" }}>{d.title}</h2>
+            <h2 className="font-heading font-bold leading-[1.05] tracking-[-0.03em] text-balance text-3xl md:text-5xl lg:text-6xl" style={{ color: "#F5F0E8" }}>{d.title}</h2>
             <p className="mt-4 text-sm md:text-base leading-relaxed max-w-xl mx-auto" style={{ color: "rgba(245,240,232,0.8)" }}>{d.p1}</p>
             {d.p2 && <p className="mt-2 text-sm md:text-base leading-relaxed max-w-xl mx-auto font-medium" style={{ color: "rgba(245,240,232,0.85)" }}>{d.p2}</p>}
           </Reveal>

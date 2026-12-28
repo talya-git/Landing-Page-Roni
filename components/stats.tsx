@@ -2,21 +2,20 @@
 
 import { useEffect, useRef, useState } from "react"
 import { Reveal } from "@/components/reveal"
-import { Mic2, Radio, MessageSquare, Headphones } from "lucide-react"
 import { useLang } from "@/lib/lang-context"
 
 const statsData = {
   he: [
-    { value: 25, suffix: "+", label: "שנות ניסיון מול קהל", Icon: Mic2 },
-    { value: 500, suffix: "+", label: "ראיונות", Icon: MessageSquare },
-    { value: 100, suffix: "+", label: "כנסים ופאנלים", Icon: Headphones },
-    { value: 7, suffix: "", label: "שנים של שידורי רדיו שבועיים", Icon: Radio },
+    { value: 25, suffix: "+", label: "שנות ניסיון מול קהל" },
+    { value: 500, suffix: "+", label: "ראיונות" },
+    { value: 100, suffix: "+", label: "כנסים ופאנלים" },
+    { value: 7, suffix: "", label: "שנים של שידורי רדיו שבועיים" },
   ],
   en: [
-    { value: 25, suffix: "+", label: "Years in front of audiences", Icon: Mic2 },
-    { value: 500, suffix: "+", label: "Interviews", Icon: MessageSquare },
-    { value: 100, suffix: "+", label: "Conferences and panels", Icon: Headphones },
-    { value: 7, suffix: "", label: "Years of weekly radio broadcasts", Icon: Radio },
+    { value: 25, suffix: "+", label: "Years in front of audiences" },
+    { value: 500, suffix: "+", label: "Interviews" },
+    { value: 100, suffix: "+", label: "Conferences and panels" },
+    { value: 7, suffix: "", label: "Years of weekly radio broadcasts" },
   ],
 }
 
@@ -46,25 +45,22 @@ function useCountUp(target: number, run: boolean, duration = 1800) {
   return value
 }
 
-function StatCard({ value, suffix, label, Icon, run, delay }: { value: number; suffix: string; label: string; Icon: React.ElementType; run: boolean; delay: number }) {
+function StatCard({ value, suffix, label, run, delay }: { value: number; suffix: string; label: string; run: boolean; delay: number }) {
   const count = useCountUp(value, run)
   const display = value >= 1000 ? count.toLocaleString("he-IL") : count
 
   return (
     <div
-      className="flex flex-col items-center rounded-2xl p-6 md:p-8 text-center transition-all duration-300 hover:-translate-y-1"
+      className="flex flex-col px-2 md:px-6 md:[&:not(:first-child)]:border-s md:[&:not(:first-child)]:border-[#D8D0C0]"
       style={{
         animation: run ? `count-in 0.6s ease ${delay}ms both` : undefined,
         opacity: run ? undefined : 0,
       }}
     >
-      <div className="mb-4 flex h-16 w-16 md:h-20 md:w-20 items-center justify-center rounded-2xl" style={{ backgroundColor: "rgba(212,82,26,0.15)", color: "#F59E6B" }}>
-        <Icon className="h-8 w-8 md:h-10 md:w-10" strokeWidth={1.5} />
-      </div>
-      <p className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight tabular-nums" style={{ color: "#F59E6B" }}>
-        {display}{suffix}
+      <p className="font-heading text-6xl font-extrabold leading-none tracking-[-0.04em] tabular-nums md:text-7xl lg:text-8xl" style={{ color: "#C2461A" }}>
+        <bdi>{display}{suffix}</bdi>
       </p>
-      <p className="mt-2 text-xs md:text-sm leading-snug max-w-[12rem]" style={{ color: "rgba(245,240,232,0.75)" }}>{label}</p>
+      <p className="mt-3 max-w-[12rem] text-sm font-medium leading-snug md:text-base" style={{ color: "#1B4D3E" }}>{label}</p>
     </div>
   )
 }
@@ -88,22 +84,22 @@ export function Stats() {
   }, [])
 
   return (
-    <section id="numbers" className="relative py-14 md:py-20 lg:py-28 overflow-hidden" style={{ backgroundColor: "#1B4D3E" }}>
+    <section id="numbers" className="relative py-14 md:py-20 lg:py-28 overflow-hidden" style={{ backgroundColor: "#F5F0E8" }}>
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <Reveal className="text-center mb-10 md:mb-14">
-          <span className="inline-flex items-center justify-center gap-3 text-xs md:text-sm font-semibold uppercase tracking-[0.3em]" style={{ color: "#F59E6B" }}>
+          <span className="inline-flex items-center justify-center gap-3 text-xs md:text-sm font-semibold uppercase tracking-[0.3em]" style={{ color: "#BF4417" }}>
             <span className="h-px w-6" style={{ backgroundColor: "#C2461A" }} />
             {h.tag}
             <span className="h-px w-6" style={{ backgroundColor: "#C2461A" }} />
           </span>
-          <h2 className="mt-3 font-heading text-2xl md:text-4xl lg:text-5xl font-bold leading-tight tracking-[-0.03em]" style={{ color: "#F5F0E8" }}>
+          <h2 className="mt-3 font-heading text-2xl md:text-4xl lg:text-5xl font-bold leading-tight tracking-[-0.03em]" style={{ color: "#1B4D3E" }}>
             {h.title}
           </h2>
         </Reveal>
 
-        <div ref={ref} className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div ref={ref} className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4">
           {stats.map((s, i) => (
-            <StatCard key={s.label} value={s.value} suffix={s.suffix} label={s.label} Icon={s.Icon} run={run} delay={i * 100} />
+            <StatCard key={s.label} value={s.value} suffix={s.suffix} label={s.label} run={run} delay={i * 100} />
           ))}
         </div>
       </div>

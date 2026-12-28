@@ -2,14 +2,15 @@
 
 import { MessageCircle, Users } from "lucide-react"
 import { Reveal } from "@/components/reveal"
+import { PhotoCreditOverlay } from "@/components/photo-credit"
 import { useLang } from "@/lib/lang-context"
 import { openChatBot } from "@/lib/chat-bot-events"
 
-// Temporary photos until the new shoot arrives: replace the image paths below.
+// Studio shoot portraits (photographer: Tal Avudi).
 // Direct links for campaigns: /#lecture-tabu and /#lecture-twist
 const IMAGES = {
-  tabu: "/media/gallery/conf-10.jpg", // business portrait (new shoot)
-  twist: "/media/gallery/tv-10.jpg", // artistic portrait (new shoot)
+  tabu: "/media/studio/black-suit.jpg", // business portrait
+  twist: "/media/studio/burgundy-2.jpg", // artistic portrait
 }
 
 type Lecture = {
@@ -191,12 +192,12 @@ function LectureCard({ l, image, reverse }: { l: Lecture; image: string; reverse
   return (
     <article
       id={l.id}
-      className={`scroll-mt-24 overflow-hidden rounded-3xl md:grid ${reverse ? "md:grid-cols-[3fr_2fr]" : "md:grid-cols-[2fr_3fr]"}`}
+      className={`scroll-mt-24 overflow-clip rounded-3xl md:grid ${reverse ? "md:grid-cols-[3fr_2fr]" : "md:grid-cols-[2fr_3fr]"}`}
       style={{ backgroundColor: "#1B4D3E", color: "#F5F0E8", boxShadow: "0 20px 60px rgba(27,77,62,0.25)" }}
     >
-      <div className={`relative h-80 md:h-full md:min-h-[520px] ${reverse ? "md:order-2" : ""}`}>
-        <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover object-top" />
-        <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(27,77,62,0.85), transparent 55%)" }} aria-hidden="true" />
+      <div className={`relative aspect-[4/5] overflow-hidden md:sticky md:top-24 md:m-6 md:aspect-[2/3] md:self-start md:rounded-2xl ${reverse ? "md:order-2 md:ms-0" : "md:me-0"}`}>
+        <img src={image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top" />
+        <PhotoCreditOverlay />
       </div>
 
       <div className={`p-6 md:p-10 lg:p-12 ${reverse ? "md:order-1" : ""}`}>

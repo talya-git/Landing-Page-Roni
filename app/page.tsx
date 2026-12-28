@@ -1,11 +1,13 @@
 "use client"
 
+import { useEffect, useState } from "react"
 import { SiteHeader } from "@/components/site-header"
 import { ScrollProgress } from "@/components/scroll-progress"
 import { Hero } from "@/components/hero"
 import { VideoSection } from "@/components/video-section"
 import { Stats } from "@/components/stats"
 import { About } from "@/components/about"
+import { PortraitBand } from "@/components/portrait-band"
 import { WhyRoni } from "@/components/why-roni"
 import { Services } from "@/components/services"
 import { Logos } from "@/components/logos"
@@ -24,6 +26,14 @@ import { LangWrapper } from "@/components/lang-wrapper"
 
 function PageContent() {
   const { lang } = useLang()
+  // The floating buttons wait for the first scroll wherever they would cover the opening text (mobile, and English on desktop)
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 200)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
 
   return (
     <main className="relative overflow-x-hidden">
@@ -43,6 +53,7 @@ function PageContent() {
       <VideoSection />
       <Lectures />
       <About />
+      <PortraitBand />
       <WhyRoni />
       <Testimonials />
       <Logos />
@@ -65,7 +76,7 @@ function PageContent() {
       </a>
 
       {/* Floating contact buttons: email, phone, WhatsApp */}
-      <div className="fixed bottom-20 left-4 z-40 flex flex-col items-center gap-3 lg:bottom-8 lg:left-8">
+      <div className={`fixed bottom-20 left-4 z-40 flex flex-col items-center gap-3 transition-[opacity,visibility] duration-300 lg:bottom-8 lg:left-8 ${lang === "he" ? "lg:visible lg:opacity-100" : ""} ${scrolled ? "visible opacity-100" : "invisible opacity-0"}`}>
         <a
           href="mailto:ritmo.roni@gmail.com"
           className="flex h-12 w-12 items-center justify-center rounded-full shadow-xl transition-transform duration-300 hover:scale-110"
