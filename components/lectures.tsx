@@ -9,8 +9,8 @@ import { openChatBot } from "@/lib/chat-bot-events"
 // Studio shoot portraits (photographer: Tal Avudi).
 // Direct links for campaigns: /#lecture-tabu and /#lecture-twist
 const IMAGES = {
-  tabu: "/media/studio/black-suit.jpg", // business portrait
-  twist: "/media/studio/burgundy-2.jpg", // artistic portrait
+  tabu: "/media/studio/lecture-black-suit.jpg", // business portrait
+  twist: "/media/studio/lecture-lace-blazer.jpg", // artistic portrait
 }
 
 type Lecture = {

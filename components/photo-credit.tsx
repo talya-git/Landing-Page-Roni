@@ -14,10 +14,10 @@ export function PhotoCredit({ className = "", color = "rgba(245,240,232,0.85)" }
   )
 }
 
-/* Credit laid over a photo's bottom corner, on a soft shade so it stays readable */
-export function PhotoCreditOverlay() {
+/* Credit laid over a photo's bottom corner, on a soft shade so it stays readable. shade={false} where the photo blends into the section */
+export function PhotoCreditOverlay({ shade = true }: { shade?: boolean }) {
   return (
-    <span className="pointer-events-none absolute inset-x-0 bottom-0 flex px-4 pb-3 pt-14" style={{ background: "linear-gradient(to top, rgba(10,20,16,0.7), transparent)" }}>
+    <span className="pointer-events-none absolute inset-x-0 bottom-0 flex px-4 pb-3 pt-14" style={shade ? { background: "linear-gradient(to top, rgba(10,20,16,0.7), transparent)" } : undefined}>
       <PhotoCredit />
     </span>
   )

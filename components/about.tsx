@@ -52,7 +52,7 @@ export function About() {
           <Reveal className="order-2 md:order-1">
             <figure>
               <div className="overflow-hidden rounded-3xl" style={{ aspectRatio: "2/3" }}>
-                <img src="/media/studio/white-blazer.jpg" alt={d.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-1000 hover:scale-[1.03]" />
+                <img src="/media/studio/about-seated.jpg" alt={d.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-1000 hover:scale-[1.03]" />
               </div>
               <figcaption className="mt-4 flex items-baseline justify-between gap-4">
                 <span>

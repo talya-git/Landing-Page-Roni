@@ -35,10 +35,12 @@ export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden lg:grid lg:min-h-[100svh] lg:grid-cols-[1.1fr_0.9fr]" style={{ backgroundColor: "#1B4D3E" }}>
       {/* Studio portrait: fills the whole side of the screen on desktop, opens the page on mobile */}
-      <div className="relative h-[62svh] min-h-[400px] lg:order-2 lg:h-auto lg:border-s-4 lg:border-[#C2461A]" style={{ animation: "fade-up 0.8s ease both" }}>
-        <img src="/media/studio/burgundy-1.jpg" alt={tx.name} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[50%_18%]" />
-        <div className="absolute inset-x-0 top-0 h-28" style={{ background: "linear-gradient(to bottom, rgba(10,20,16,0.55), transparent)" }} aria-hidden="true" />
-        <PhotoCreditOverlay />
+      <div className="relative h-[62svh] min-h-[400px] lg:order-2 lg:h-auto" style={{ animation: "fade-up 0.8s ease both" }}>
+        <img src="/media/studio/hero-white-suit.jpg" alt={tx.name} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-top" />
+        {/* The studio backdrop is graded to the section green, so the photo melts into the text side */}
+        <div className="absolute inset-y-0 start-0 hidden w-1/3 lg:block" style={{ background: `linear-gradient(to ${isHe ? "left" : "right"}, #1B4D3E, rgba(27,77,62,0))` }} aria-hidden="true" />
+        <div className="absolute inset-x-0 bottom-0 h-24 lg:hidden" style={{ background: "linear-gradient(to top, #1B4D3E, rgba(27,77,62,0))" }} aria-hidden="true" />
+        <PhotoCreditOverlay shade={false} />
       </div>
 
       <div className={`relative z-10 flex flex-col items-center justify-center px-5 pb-16 pt-9 text-center md:px-16 lg:order-1 lg:items-start lg:pb-16 lg:pt-28 lg:ps-[max(4rem,calc((100vw-80rem)/2+2rem))] lg:pe-14 ${isHe ? "lg:text-right" : "lg:text-left"}`}>

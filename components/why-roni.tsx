@@ -38,7 +38,7 @@ export function WhyRoni() {
       <div className="relative mx-auto grid max-w-7xl gap-10 px-5 md:px-16 lg:grid-cols-[5fr_7fr] lg:gap-20">
         <Reveal className="order-2 lg:order-1">
           <div className="relative overflow-hidden rounded-3xl lg:sticky lg:top-28" style={{ aspectRatio: "2/3" }}>
-            <img src="/media/studio/black-suit-bw.jpg" alt={d.name} loading="lazy" className="h-full w-full object-cover" />
+            <img src="/media/studio/why-navy-closeup.jpg" alt={d.name} loading="lazy" className="h-full w-full object-cover" />
             <PhotoCreditOverlay />
           </div>
         </Reveal>

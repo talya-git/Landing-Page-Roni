@@ -43,9 +43,10 @@ export function Contact() {
 
   return (
     <section id="contact" className="relative overflow-hidden lg:grid lg:grid-cols-[1.25fr_0.75fr]" style={{ backgroundColor: "#1B4D3E" }}>
-      <div className="relative aspect-[4/5] lg:order-2 lg:aspect-auto lg:border-s-4 lg:border-[#C2461A]">
-        <img src="/media/studio/white-shirt-1.jpg" alt={lang === "he" ? "רוני לוגסי כהן" : "Roni Lugasi Cohen"} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top" />
-        <PhotoCreditOverlay />
+      <div className="relative aspect-[3/4] lg:order-2 lg:aspect-auto">
+        <img src="/media/studio/contact-white-shirt.jpg" alt={lang === "he" ? "רוני לוגסי כהן" : "Roni Lugasi Cohen"} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[100%_35%] lg:object-[100%_100%]" />
+        <div className="absolute inset-y-0 start-0 hidden w-[9%] lg:block" style={{ background: `linear-gradient(to ${lang === "he" ? "left" : "right"}, #1B4D3E, rgba(27,77,62,0))` }} aria-hidden="true" />
+        <PhotoCreditOverlay shade={false} />
       </div>
 
       <div className="relative mx-auto w-full max-w-4xl px-5 py-14 md:px-16 md:py-24 lg:order-1 lg:py-32">
