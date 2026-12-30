@@ -34,7 +34,7 @@ export function HowItWorks() {
   const d = data[lang]
 
   return (
-    <section id="how" className="relative py-14 md:py-24" style={{ backgroundColor: "#F5F0E8" }}>
+    <section id="how" className="relative py-12 md:py-16" style={{ backgroundColor: "#F5F0E8" }}>
       <div className="mx-auto max-w-6xl px-5 md:px-16">
         <Reveal className="text-center">
           <div className="mb-4 flex items-center justify-center gap-4">
@@ -45,19 +45,21 @@ export function HowItWorks() {
           <h2 className="font-heading text-2xl font-bold tracking-[-0.03em] md:text-4xl lg:text-5xl" style={{ color: "#1B4D3E" }}>{d.title}</h2>
         </Reveal>
 
-        <ol className="mt-10 grid gap-5 md:mt-14 md:grid-cols-3 md:gap-8">
+        <ol className="mt-8 grid gap-3 md:mt-10 md:grid-cols-3 md:gap-6">
           {d.steps.map((s, i) => (
             <li key={s.title}>
               <Reveal delay={i * 120} className="h-full">
-              <div className="relative h-full rounded-2xl p-6 md:p-8" style={{ backgroundColor: "#FFFFFF", border: "1px solid #E8E2D6", boxShadow: "0 4px 24px rgba(27,77,62,0.06)" }}>
+              <div className="relative h-full rounded-2xl p-5 md:p-6" style={{ backgroundColor: "#FFFFFF", border: "1px solid #E8E2D6", boxShadow: "0 4px 24px rgba(27,77,62,0.06)" }}>
+                <div className="flex items-center gap-3">
                 <span
-                  className="flex h-11 w-11 items-center justify-center rounded-full text-lg font-bold text-white"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-base font-bold text-white"
                   style={{ backgroundColor: "#1B4D3E" }}
                   aria-hidden="true"
                 >
                   {i + 1}
                 </span>
-                <h3 className="mt-5 font-heading text-xl font-bold" style={{ color: "#1B4D3E" }}>{s.title}</h3>
+                <h3 className="font-heading text-lg font-bold md:text-xl" style={{ color: "#1B4D3E" }}>{s.title}</h3>
+                </div>
                 <p className="mt-2 text-sm leading-relaxed md:text-base" style={{ color: "#4A443A" }}>{s.body}</p>
               </div>
               </Reveal>
@@ -65,7 +67,7 @@ export function HowItWorks() {
           ))}
         </ol>
 
-        <Reveal delay={300} className="mt-10 text-center">
+        <Reveal delay={300} className="mt-8 text-center">
           <button
             onClick={() => openChatBot()}
             className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-base font-semibold transition-transform duration-300 hover:scale-105"

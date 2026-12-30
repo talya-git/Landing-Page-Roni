@@ -1,6 +1,7 @@
 "use client"
 
-import { MessageCircle, Users } from "lucide-react"
+import { useEffect } from "react"
+import { ChevronDown, MessageCircle, Users } from "lucide-react"
 import { Reveal } from "@/components/reveal"
 import { PhotoCreditOverlay } from "@/components/photo-credit"
 import { useLang } from "@/lib/lang-context"
@@ -151,8 +152,21 @@ export function Lectures() {
   const d = data[lang]
   const [tabu, twist] = d.lectures
 
+  // Campaign links (/#lecture-tabu, /#lecture-twist) land on a talk with its details already open
+  useEffect(() => {
+    const openLinked = () => {
+      const id = window.location.hash.slice(1)
+      if (!id.startsWith("lecture-")) return
+      const details = document.getElementById(id)?.querySelector("details")
+      if (details) details.open = true
+    }
+    openLinked()
+    window.addEventListener("hashchange", openLinked)
+    return () => window.removeEventListener("hashchange", openLinked)
+  }, [])
+
   return (
-    <section id="lectures" className="relative py-14 md:py-24" style={{ backgroundColor: "#F5F0E8" }}>
+    <section id="lectures" className="relative py-12 md:py-20" style={{ backgroundColor: "#F5F0E8" }}>
       <div className="mx-auto max-w-6xl px-5 md:px-12">
         <Reveal className="text-center">
           <div className="mb-4 flex items-center justify-center gap-4">
@@ -163,9 +177,9 @@ export function Lectures() {
           <h2 className="font-heading text-2xl font-bold tracking-[-0.03em] md:text-4xl lg:text-5xl" style={{ color: "#1B4D3E" }}>{d.title}</h2>
         </Reveal>
 
-        <div className="mt-10 space-y-10 md:mt-14 md:space-y-14">
+        <div className="mt-8 grid items-start gap-6 md:mt-12 md:grid-cols-2 lg:gap-8">
           <LectureCard l={tabu} image={IMAGES.tabu} />
-          <LectureCard l={twist} image={IMAGES.twist} reverse />
+          <LectureCard l={twist} image={IMAGES.twist} />
         </div>
       </div>
     </section>
@@ -185,59 +199,69 @@ function BookButton({ l }: { l: Lecture }) {
   )
 }
 
-/* One shared design for both talks; only the label and the image side differ */
-function LectureCard({ l, image, reverse }: { l: Lecture; image: string; reverse?: boolean }) {
+/* One shared design for both talks: the essentials are always visible, the rest opens on demand */
+function LectureCard({ l, image }: { l: Lecture; image: string }) {
+  const { lang } = useLang()
+  const [lead, ...rest] = l.intro
   const closingLead = l.closing.slice(0, -1)
   const closingMain = l.closing[l.closing.length - 1]
   return (
     <article
       id={l.id}
-      className={`scroll-mt-24 overflow-clip rounded-3xl md:grid ${reverse ? "md:grid-cols-[3fr_2fr]" : "md:grid-cols-[2fr_3fr]"}`}
+      className="scroll-mt-24 overflow-clip rounded-3xl"
       style={{ backgroundColor: "#1B4D3E", color: "#F5F0E8", boxShadow: "0 20px 60px rgba(27,77,62,0.25)" }}
     >
-      <div className={`relative aspect-[4/5] overflow-hidden md:sticky md:top-24 md:m-6 md:aspect-[2/3] md:self-start md:rounded-2xl ${reverse ? "md:order-2 md:ms-0" : "md:me-0"}`}>
+      <div className="relative aspect-[5/4] overflow-hidden">
         <img src={image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top" />
         <PhotoCreditOverlay />
       </div>
 
-      <div className={`p-6 md:p-10 lg:p-12 ${reverse ? "md:order-1" : ""}`}>
+      <div className="p-6 lg:p-8">
         <span className="inline-block rounded-full px-3 py-1 text-xs font-semibold tracking-[0.15em]" style={{ border: "1px solid rgba(245,240,232,0.4)", color: "#F5F0E8" }}>
           {l.kind}
         </span>
-        <h3 className="mt-4 font-heading text-3xl font-bold tracking-[-0.02em] md:text-4xl">{l.title}</h3>
-        <p className="mt-2 text-lg font-semibold md:text-xl" style={{ color: "#F59E6B" }}>{l.tagline}</p>
+        <h3 className="mt-3 font-heading text-2xl font-bold tracking-[-0.02em] lg:text-3xl">{l.title}</h3>
+        <p className="mt-1.5 text-base font-semibold lg:text-lg" style={{ color: "#F59E6B" }}>{l.tagline}</p>
+        <p className="mt-3 text-base leading-relaxed lg:min-h-[4.875rem]" style={{ color: "rgba(245,240,232,0.85)" }}>{lead}</p>
 
-        <div className="mt-5 space-y-3 text-base leading-relaxed" style={{ color: "rgba(245,240,232,0.85)" }}>
-          {l.intro.map((p) => <p key={p}>{p}</p>)}
-        </div>
-
-        <p className="mt-6 text-base font-bold">{l.listTitle}</p>
-        <ol className="mt-3 space-y-2">
-          {l.points.map((p, i) => (
-            <li key={p} className="flex items-start gap-3 text-base leading-snug" style={{ color: "rgba(245,240,232,0.9)" }}>
-              <span className="font-heading text-base font-black leading-6" style={{ color: "#F59E6B" }} aria-hidden="true">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              {p}
-            </li>
-          ))}
-        </ol>
-
-        <div className="mt-7 border-s-4 ps-4" style={{ borderColor: "#C2461A" }}>
-          {closingLead.map((p) => (
-            <p key={p} className="mb-2 text-base leading-relaxed" style={{ color: "rgba(245,240,232,0.85)" }}>{p}</p>
-          ))}
-          <p className="font-heading text-lg font-bold md:text-xl">{closingMain}</p>
-        </div>
-
-        <p className="mt-5 flex items-start gap-2 text-sm md:text-base" style={{ color: "rgba(245,240,232,0.85)" }}>
-          <Users className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" />
-          <span><strong style={{ color: "#F5F0E8" }}>{l.audienceLabel}:</strong> {l.audience}</span>
-        </p>
-
-        <div className="mt-7">
+        <div className="mt-5">
           <BookButton l={l} />
         </div>
+
+        <details className="group mt-5" style={{ borderTop: "1px solid rgba(245,240,232,0.18)" }}>
+          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 pt-4 text-base font-semibold [&::-webkit-details-marker]:hidden">
+            {lang === "he" ? "לפרטים על ההרצאה" : "More about this talk"}
+            <ChevronDown className="h-5 w-5 shrink-0 transition-transform duration-300 group-open:rotate-180" style={{ color: "#F59E6B" }} aria-hidden="true" />
+          </summary>
+
+          <div className="mt-3 space-y-3 text-base leading-relaxed" style={{ color: "rgba(245,240,232,0.85)" }}>
+            {rest.map((p) => <p key={p}>{p}</p>)}
+          </div>
+
+          <p className="mt-6 text-base font-bold">{l.listTitle}</p>
+          <ol className="mt-3 space-y-2">
+            {l.points.map((p, i) => (
+              <li key={p} className="flex items-start gap-3 text-base leading-snug" style={{ color: "rgba(245,240,232,0.9)" }}>
+                <span className="font-heading text-base font-black leading-6" style={{ color: "#F59E6B" }} aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                {p}
+              </li>
+            ))}
+          </ol>
+
+          <div className="mt-6 border-s-4 ps-4" style={{ borderColor: "#C2461A" }}>
+            {closingLead.map((p) => (
+              <p key={p} className="mb-2 text-base leading-relaxed" style={{ color: "rgba(245,240,232,0.85)" }}>{p}</p>
+            ))}
+            <p className="font-heading text-lg font-bold">{closingMain}</p>
+          </div>
+
+          <p className="mt-5 flex items-start gap-2 text-sm md:text-base" style={{ color: "rgba(245,240,232,0.85)" }}>
+            <Users className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" />
+            <span><strong style={{ color: "#F5F0E8" }}>{l.audienceLabel}:</strong> {l.audience}</span>
+          </p>
+        </details>
       </div>
     </article>
   )

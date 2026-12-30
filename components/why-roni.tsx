@@ -1,5 +1,6 @@
 "use client"
 
+import { ChevronDown } from "lucide-react"
 import { Reveal } from "@/components/reveal"
 import { PhotoCreditOverlay } from "@/components/photo-credit"
 import { useLang } from "@/lib/lang-context"
@@ -34,11 +35,11 @@ export function WhyRoni() {
   const d = data[lang]
 
   return (
-    <section id="why" className="relative py-14 md:py-24 lg:py-36" style={{ backgroundColor: "#1B4D3E" }}>
+    <section id="why" className="relative py-12 md:py-20" style={{ backgroundColor: "#1B4D3E" }}>
       <div className="relative mx-auto grid max-w-7xl gap-10 px-5 md:px-16 lg:grid-cols-[5fr_7fr] lg:gap-20">
         <Reveal className="order-2 lg:order-1">
-          <div className="relative overflow-hidden rounded-3xl lg:sticky lg:top-28" style={{ aspectRatio: "2/3" }}>
-            <img src="/media/studio/why-navy-closeup.jpg" alt={d.name} loading="lazy" className="h-full w-full object-cover" />
+          <div className="relative overflow-hidden aspect-[4/5] rounded-3xl">
+            <img src="/media/studio/why-navy-closeup.jpg" alt={d.name} loading="lazy" className="h-full w-full object-cover object-top" />
             <PhotoCreditOverlay />
           </div>
         </Reveal>
@@ -52,16 +53,17 @@ export function WhyRoni() {
             <h2 className="font-heading text-3xl font-bold leading-[1.1] tracking-[-0.03em] text-balance md:text-5xl" style={{ color: "#F5F0E8" }}>{d.title}</h2>
           </Reveal>
 
-          <div className="mt-8 md:mt-12">
+          <div className="mt-6 md:mt-10">
             {d.points.map((p, i) => (
               <Reveal key={p.num} delay={i * 80}>
-                <div className="grid grid-cols-[3.25rem_1fr] gap-4 py-6 md:grid-cols-[5rem_1fr] md:py-8" style={{ borderTop: "1px solid rgba(245,240,232,0.18)" }}>
-                  <span aria-hidden="true" className="font-heading text-3xl font-extrabold leading-none md:text-5xl" style={{ color: "#F59E6B" }}>{p.num}</span>
-                  <div>
+                <details name="why-roni" open={i === 0} className="group" style={{ borderTop: "1px solid rgba(245,240,232,0.18)" }}>
+                  <summary className="grid cursor-pointer list-none grid-cols-[2.5rem_1fr_auto] items-center gap-3 py-4 md:grid-cols-[3.5rem_1fr_auto] md:py-5 [&::-webkit-details-marker]:hidden">
+                    <span aria-hidden="true" className="font-heading text-2xl font-extrabold leading-none md:text-4xl" style={{ color: "#F59E6B" }}>{p.num}</span>
                     <h3 className="font-heading text-lg font-bold leading-snug md:text-2xl" style={{ color: "#F5F0E8" }}>{p.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed md:text-base" style={{ color: "rgba(245,240,232,0.82)" }}>{p.body}</p>
-                  </div>
-                </div>
+                    <ChevronDown className="h-5 w-5 transition-transform duration-300 group-open:rotate-180" style={{ color: "#F59E6B" }} aria-hidden="true" />
+                  </summary>
+                  <p className="pb-5 ps-[3.25rem] text-sm leading-relaxed md:ps-[4.25rem] md:text-base" style={{ color: "rgba(245,240,232,0.82)" }}>{p.body}</p>
+                </details>
               </Reveal>
             ))}
           </div>
