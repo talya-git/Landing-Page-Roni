@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { MessageCircle, X, Send } from "lucide-react"
+import { ContactDock } from "@/components/contact-dock"
 import { useLang } from "@/lib/lang-context"
 import { OPEN_CHATBOT_EVENT, type ChatTopicId } from "@/lib/chat-bot-events"
 import { LEADS_ENDPOINT, rememberSource, sendLead } from "@/lib/leads"
@@ -126,7 +127,7 @@ export function ChatBot() {
 
   const [open, setOpenState] = useState(false)
   const [teaser, setTeaser] = useState(false)
-  const [seen, setSeen] = useState(false) // opened or dismissed at least once
+  const [scrolled, setScrolled] = useState(false) // nothing floats over the opening screen
   const [msgs, setMsgs] = useState<Msg[]>([])
   const [step, setStep] = useState<Step>("topic")
   const [typing, setTyping] = useState(false)
@@ -146,11 +147,17 @@ export function ChatBot() {
   const setOpen = (v: boolean | ((o: boolean) => boolean)) => {
     setOpenState(v)
     setTeaser(false)
-    setSeen(true)
     try { sessionStorage.setItem("chatbot-seen", "1") } catch {}
   }
 
   useEffect(() => { rememberSource() }, [])
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.5)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
 
   // Any "contact" button on the page opens the bot
   useEffect(() => {
@@ -168,10 +175,20 @@ export function ChatBot() {
   useEffect(() => {
     let already = false
     try { already = sessionStorage.getItem("chatbot-seen") === "1" } catch {}
-    if (already) { setSeen(true); return }
+    if (already) return
     const timer = setTimeout(() => setTeaser(true), 6000)
     return () => clearTimeout(timer)
   }, [])
+
+  // The greeting leaves by itself so it never sits on the content
+  useEffect(() => {
+    if (!teaser || !scrolled) return
+    const timer = setTimeout(() => {
+      setTeaser(false)
+      try { sessionStorage.setItem("chatbot-seen", "1") } catch {}
+    }, 8000)
+    return () => clearTimeout(timer)
+  }, [teaser, scrolled])
 
   // Start (or restart) the conversation when opened or when the language changes
   useEffect(() => {
@@ -261,27 +278,14 @@ export function ChatBot() {
 
   return (
     <>
-      {/* Launcher (desktop; on mobile the bottom bar opens the bot) */}
-      <button
-        onClick={() => setOpen((o) => !o)}
-        aria-label={c.open}
-        className="fixed bottom-8 right-8 z-40 hidden h-16 w-16 items-center justify-center rounded-full shadow-2xl transition-transform duration-300 hover:scale-110 lg:flex"
-        style={{ backgroundColor: "#1B4D3E", color: "#F5F0E8", boxShadow: "0 8px 32px rgba(27,77,62,0.45)", border: "2px solid #D4521A" }}
-      >
-        {!open && !seen && (
-          <span className="absolute inset-0 animate-ping rounded-full" style={{ backgroundColor: "rgba(212,82,26,0.35)" }} />
-        )}
-        {open ? <X className="relative h-6 w-6" /> : <MessageCircle className="relative h-7 w-7" />}
-        {!open && !seen && (
-          <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold text-white" style={{ backgroundColor: "#C2461A" }}>1</span>
-        )}
-      </button>
+      {/* One floating button for every way to reach Roni; steps aside while the chat is open */}
+      {scrolled && !open && <ContactDock onChat={() => setOpen(true)} onToggle={() => setTeaser(false)} />}
 
       {/* Greeting popup */}
-      {teaser && !open && (
+      {teaser && scrolled && !open && (
         <div
           dir={lang === "he" ? "rtl" : "ltr"}
-          className="fixed bottom-20 right-4 z-40 w-[min(19rem,calc(100vw-6.5rem))] lg:bottom-28 lg:right-8 lg:w-72"
+          className="fixed bottom-24 right-4 z-40 w-[min(19rem,calc(100vw-2rem))] lg:bottom-28 lg:right-8 lg:w-72"
           style={{ animation: "fade-up 0.5s ease both" }}
         >
           <div className="relative">
@@ -299,7 +303,7 @@ export function ChatBot() {
               </span>
             </button>
             <button
-              onClick={() => { setTeaser(false); setSeen(true); try { sessionStorage.setItem("chatbot-seen", "1") } catch {} }}
+              onClick={() => { setTeaser(false); try { sessionStorage.setItem("chatbot-seen", "1") } catch {} }}
               aria-label={lang === "he" ? "סגירה" : "Close"}
               className="absolute top-2 end-2 rounded-full p-1 opacity-60 hover:opacity-100"
               style={{ color: "#2A2620" }}
@@ -314,7 +318,7 @@ export function ChatBot() {
       {open && (
         <div
           dir={lang === "he" ? "rtl" : "ltr"}
-          className="fixed inset-x-3 bottom-20 z-50 flex max-h-[75vh] flex-col overflow-hidden rounded-2xl shadow-2xl sm:inset-x-auto sm:right-4 sm:w-[380px] lg:bottom-28 lg:right-8"
+          className="fixed inset-x-3 bottom-4 z-50 flex max-h-[75vh] flex-col overflow-hidden rounded-2xl shadow-2xl sm:inset-x-auto sm:right-4 sm:w-[380px] lg:bottom-8 lg:right-8"
           style={{ backgroundColor: "#F5F0E8", border: "1px solid #DDD8CE", boxShadow: "0 24px 80px rgba(27,77,62,0.3)", animation: "fade-up 0.35s ease both" }}
         >
           {/* Header */}

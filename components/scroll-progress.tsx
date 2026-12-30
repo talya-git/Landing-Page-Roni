@@ -22,7 +22,7 @@ export function ScrollProgress() {
         className="h-full transition-[width] duration-150 ease-out"
         style={{
           width: `${progress}%`,
-          background: "linear-gradient(to left, oklch(0.68 0.13 10), oklch(0.78 0.1 14), oklch(0.68 0.13 10))",
+          background: "linear-gradient(to left, #F59E6B, #C2461A)",
         }}
       />
     </div>
