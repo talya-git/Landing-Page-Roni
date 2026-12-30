@@ -1,25 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Assistant, Heebo, Playfair_Display } from 'next/font/google'
 import './globals.css'
-
-const assistant = Assistant({
-  variable: '--font-assistant',
-  subsets: ['hebrew', 'latin'],
-  weight: ['300', '400', '500', '600', '700'],
-})
-
-const heebo = Heebo({
-  variable: '--font-heebo',
-  subsets: ['hebrew', 'latin'],
-  weight: ['400', '500', '600', '700', '800'],
-})
-
-const playfair = Playfair_Display({
-  variable: '--font-playfair',
-  subsets: ['latin'],
-  weight: ['400', '600', '700', '800'],
-  style: ['normal', 'italic'],
-})
 
 const siteTitle = 'רוני לוגסי כהן | אשת תקשורת, מנחת כנסים ומראיינת'
 const siteDescription =
@@ -91,9 +71,12 @@ export default function RootLayout({
     <html
       lang="he"
       dir="rtl"
-      className={`${assistant.variable} ${heebo.variable} ${playfair.variable}`}
       style={{ backgroundColor: 'var(--background)' }}
     >
+      <head>
+        <link rel="preload" href="/fonts/Heebo-hebrew.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/Heebo-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
       <body style={{ fontFamily: 'var(--font-sans)', WebkitFontSmoothing: 'antialiased' }}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
         {children}
